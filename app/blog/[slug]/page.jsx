@@ -10,6 +10,9 @@ import config from "../../../keystatic.schema";
 import NavbarServicios from "../../components/ServiciosPages/NavbarServicios";
 import Footer from "../../components/Footer";
 import ArticleToc from "../ArticleToc";
+import ArticleCard from "../ArticleCard";
+import { nombreCategoria } from "../utils";
+import { Aparecer, BarraLectura } from "../Animaciones";
 import StructuredData from "../../components/seo/StructuredData";
 import { buildMetadata, canonicalUrl } from "../../lib/seo";
 import { getBlogPostingSchema, getBreadcrumbSchema } from "../../lib/structuredData";
@@ -102,15 +105,6 @@ const formatearFecha = (iso) =>
       })
     : null;
 
-const MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEPT", "OCT", "NOV", "DIC"];
-const formatearCorta = (iso) => {
-  if (!iso) return "";
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MESES[m - 1]} ${y}`;
-};
-
-const nombreCategoria = (c) => c.replaceAll("-", " ");
-
 // Leer y mostrar un artículo
 export default async function ArticuloPage({ params }) {
   const { slug } = await params;
@@ -174,46 +168,54 @@ export default async function ArticuloPage({ params }) {
           { name: post.title, url: canonicalUrl(`/blog/${slug}`) },
         ])}
       />
+      <BarraLectura />
       <NavbarServicios dark />
 
       {/* ENCABEZADO CENTRADO */}
       <header className="mx-auto flex max-w-4xl flex-col items-center px-5 pb-12 pt-14 text-center md:pt-20">
-        <Link
-          href="/blog"
-          className="mb-8 inline-flex items-center gap-2 font-mansfield text-sm text-gray-400 transition-colors hover:text-[#B2FF00]"
-        >
-          <ArrowLeft size={14} /> Volver al blog
-        </Link>
+        <Aparecer alCargar className="flex flex-col items-center">
+          <Link
+            href="/blog"
+            className="mb-8 inline-flex items-center gap-2 font-mansfield text-sm text-gray-400 transition-colors hover:text-[#B2FF00]"
+          >
+            <ArrowLeft size={14} /> Volver al blog
+          </Link>
 
-        {mostrarCat && (
-          <span className="mb-8 rounded-md border border-white/20 px-8 py-3.5 font-mansfield text-lg capitalize text-gray-200">
-            {nombreCategoria(post.category)}
-          </span>
-        )}
+          {mostrarCat && (
+            <span className="mb-8 rounded-md border border-white/20 px-8 py-3.5 font-mansfield text-lg text-gray-200">
+              {nombreCategoria(post.category)}
+            </span>
+          )}
 
-        <h1 className="font-qurova text-3xl font-bold uppercase leading-tight md:text-5xl">
-          {post.title}
-        </h1>
+        </Aparecer>
 
-        <p className="mt-8 font-mansfield text-lg text-gray-400">
-          <span className="font-semibold text-white">{post.author}</span>
-          {fecha && <> - {fecha}</>}
-          <span className="text-gray-600"> · </span>
-          {minutos} min de lectura
-        </p>
+        <Aparecer alCargar delay={0.12}>
+          <h1 className="font-qurova text-3xl font-bold uppercase leading-tight md:text-5xl">
+            {post.title}
+          </h1>
+        </Aparecer>
+
+        <Aparecer alCargar delay={0.24}>
+          <p className="mt-8 font-mansfield text-lg text-gray-400">
+            <span className="font-semibold text-white">{post.author}</span>
+            {fecha && <> - {fecha}</>}
+            <span className="text-gray-600"> · </span>
+            {minutos} min de lectura
+          </p>
+        </Aparecer>
       </header>
 
       {/* PORTADA A ANCHO COMPLETO */}
       {post.coverImage && (
-        <div className="w-full px-5 md:px-10">
-          <div className="h-[55vh] w-full overflow-hidden rounded-md bg-[#181818] md:h-[calc(100vh-40px)] md:min-h-[600px]">
+        <Aparecer alCargar delay={0.36} y={60} className="w-full px-5 md:px-10">
+          <div className="aspect-video w-full overflow-hidden rounded-md bg-[#181818]">
             <img
               src={post.coverImage}
               alt={post.title}
               className="h-full w-full object-cover"
             />
           </div>
-        </div>
+        </Aparecer>
       )}
 
       {/* TABLA DE CONTENIDOS + CONTENIDO */}
@@ -234,55 +236,21 @@ export default async function ArticuloPage({ params }) {
       {/* OTROS ARTÍCULOS */}
       {otros.length > 0 && (
         <section className="mx-auto max-w-[110rem] px-5 pb-24">
-          <h2 className="mb-12 font-qurova text-[11vw] font-bold uppercase leading-[0.95] tracking-tight md:text-[6.5vw]">
-            Otros <span className="text-[#B2FF00]">artículos</span>
-          </h2>
+          <Aparecer>
+            <h2 className="mb-12 font-qurova text-[11vw] font-bold uppercase leading-[0.95] tracking-tight md:text-[6.5vw]">
+              Otros <span className="text-[#B2FF00]">artículos</span>
+            </h2>
+          </Aparecer>
 
-          <div className="grid grid-cols-1 gap-x-5 gap-y-14 md:grid-cols-3">
-            {otros.map((o) => {
-              const e = o.entry;
-              const cat = e.category && e.category !== "sin-categoria";
-              return (
-                <Link
-                  href={`/blog/${o.slug}`}
-                  key={o.slug}
-                  className="group flex h-full flex-col"
-                >
-                  <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-md bg-[#181818]">
-                    {e.coverImage && (
-                      <img
-                        src={e.coverImage}
-                        alt={e.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    )}
-                    {cat && (
-                      <span className="absolute left-4 top-4 rounded-sm border border-white/20 bg-black/50 px-4 py-2 font-mansfield text-sm font-medium capitalize text-white backdrop-blur-md">
-                        {nombreCategoria(e.category)}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="mt-5 flex items-center gap-3 font-mansfield">
-                    <span className="rounded-sm bg-[#B2FF00] px-3 py-2 text-sm font-bold uppercase text-black">
-                      {formatearCorta(e.publishedDate)}
-                    </span>
-                    <span className="text-sm text-gray-400">Por {e.author}</span>
-                  </div>
-
-                  <h3 className="mt-4 line-clamp-3 font-mansfield text-lg font-semibold uppercase leading-snug text-white transition-colors group-hover:text-[#B2FF00]">
-                    {e.title}
-                  </h3>
-
-                  {e.description && (
-                    <p className="mt-2 line-clamp-4 font-mansfield leading-relaxed text-gray-400">
-                      {e.description}
-                    </p>
-                  )}
-                </Link>
-              );
-            })}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {otros.map((o, i) => (
+              <Aparecer key={o.slug} delay={i * 0.12} y={48}>
+                <ArticleCard
+                  titulo="h3"
+                  post={{ slug: o.slug, ...o.entry, content: undefined }}
+                />
+              </Aparecer>
+            ))}
           </div>
         </section>
       )}

@@ -148,7 +148,7 @@ export default config({
 
         // CONTENIDO DEL ARTÍCULO
         content: fields.markdoc({
-          label: 'Contenido del artículo - TEST IMAGEN',
+          label: 'Contenido del artículo',
 
           options: {
             image: {

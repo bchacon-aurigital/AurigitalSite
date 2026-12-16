@@ -82,13 +82,15 @@ export default function NavbarServicios({ dark = false }) {
     },
     { label: nav?.links?.proyectos || 'Proyectos', href: '/proyectos' },
     { label: nav?.links?.nosotros || 'Nosotros', href: '/sobrenosotros' },
-    { label: nav?.links?.blog || 'Blog', href: '/blog', comingSoon: true },
+    { label: nav?.links?.blog || 'Blog', href: '/blog' },
   ]
 
   const [isVisible, setIsVisible] = useState(true)
   /* Arriba del todo se ve la barra de proyectos; al reaparecer por scroll up
      solo vuelve la fila de navegación. */
   const [enTope, setEnTope] = useState(true)
+  const [altoBarra, setAltoBarra] = useState(0)
+  const barraRef = useRef(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -138,6 +140,14 @@ export default function NavbarServicios({ dark = false }) {
   }, [mobileOpen])
 
   useEffect(() => {
+    const barra = barraRef.current
+    if (!barra) return
+    const observer = new ResizeObserver(() => setAltoBarra(barra.offsetHeight))
+    observer.observe(barra)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     const nucleos = navigator.hardwareConcurrency || 8
     setFondosEnMovil(nucleos > 4)
   }, [])
@@ -172,22 +182,24 @@ export default function NavbarServicios({ dark = false }) {
 
   const serviciosDropdown = navLinks.find((l) => l.dropdown)?.dropdown || []
 
+  /* La barra de proyectos nunca se colapsa: el nav es sticky y ocupa lugar en
+     la página, así que cambiar su alto hacía saltar el contenido. Para mostrar
+     solo la navegación se sube el nav entero lo que mide la barra. */
+  const desplazamiento = !isVisible ? '-100%' : enTope ? '0px' : `-${altoBarra}px`
+
   return (
     <>
       <nav
         ref={navRef}
         data-dropdown-open={dropdownOpen ? 'true' : 'false'}
-        className={`nav-svc sticky top-0 left-0 z-50 w-full transition-transform duration-300 ${
-          isVisible ? 'translate-y-0' : '-translate-y-full'
-        }`}
+        className="nav-svc sticky top-0 left-0 z-50 w-full transition-transform duration-300"
+        style={{ transform: `translateY(${desplazamiento})` }}
       >
 
-        {/* Barra de proyectos: solo en el tope de la página. Al reaparecer por
-            scroll up se queda colapsada para que vuelva solo la navegación. */}
+        {/* Barra de proyectos: solo se ve en el tope de la página. */}
         <div
-          className={`relative z-[2] ${th.topBar} px-6 md:px-10 lg:px-14 overflow-hidden transition-all duration-300 ${
-            enTope ? 'py-3 max-h-24 opacity-100' : 'py-0 max-h-0 opacity-0'
-          }`}
+          ref={barraRef}
+          className={`relative z-[2] ${th.topBar} px-6 md:px-10 lg:px-14 py-3 overflow-hidden`}
           aria-hidden={enTope ? undefined : 'true'}
         >
           <div className="flex flex-row items-center gap-4">

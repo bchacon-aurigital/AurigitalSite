@@ -1,0 +1,16 @@
+title: '¿Cómo se conecta Google Calendar a tu sitio web para recibir reservas?'
+description: >-
+  Cómo recibir reservas en tu sitio web con Google Calendar, Sheets y Apps
+  Script: las tres piezas del sistema y por qué los permisos son la clave.
+seoTitle: Conectar Google Calendar a tu sitio web para reservas
+keywords:
+  - Google Calendar en sitio web
+  - sistema de reservas en línea
+  - Google Apps Script
+  - agendar citas desde la web
+author: Emily Brenes Fuentes
+coverImage: >-
+  /images/blog/como-se-conecta-google-calendar-a-tu-sitio-web-para-recibir-reservas/coverImage.jpeg
+publishedDate: 2026-12-16
+category: desarrollo-web
+status: published

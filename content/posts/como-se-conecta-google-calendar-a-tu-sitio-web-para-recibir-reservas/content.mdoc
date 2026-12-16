@@ -1,0 +1,27 @@
+Imagina que tienes un emprendimiento, das clases o atiendes clientes y cada vez que alguien quiere agendar contigo se arma una cadena interminable de mensajes: "¿Puedes el martes?", "No, mejor el jueves", "¿A qué hora te queda bien?". Es agotador y te quita tiempo valioso.
+
+Ahora piensa en tener un sistema en tu propia página web donde las personas vean qué días están libres, llenen un formulario sencillo y la cita quede agendada automáticamente en tu teléfono. Suena a algo que solo las grandes empresas utilizan, pero la realidad es que puedes lograrlo usando herramientas gratuitas que ya conoces: Google Calendar y Google Apps Script.
+
+## Lo que aprendí como practicante: el secreto está en los permisos
+
+Antes de explicarte cómo funciona, quiero compartir una lección clave que me dejó mi experiencia como practicante profesional en Aurigital.
+
+Cuando empiezas a conectar herramientas digitales para que trabajen solas (por ejemplo, que un formulario web deje un evento en tu calendario), es muy común que el código parezca estar perfecto, pero que al probarlo nada funcione. ¿Cuál fue la razón? Los permisos.
+
+Piénsalo como si contrataras a un asistente para organizar tu oficina, pero te olvidaras de darle las llaves de la puerta y el acceso a tu agenda. Por más ganas que tenga de hacer su trabajo, se va a quedar afuera. En tecnología pasa exactamente lo mismo: para que una aplicación pueda leer tus horarios disponibles y agendar citas en tu nombre, debes autorizar explícitamente esos accesos. Aprender a configurar y revisar bien los permisos desde el inicio es lo que garantiza que las herramientas cumplan con las tareas asignadas sin errores ni bloqueos.
+
+## Cómo funciona un sistema de reservas conectado a Google
+
+A diferencia de solo pegar un enlace genérico, hoy en día es posible crear una pequeña aplicación web personalizada utilizando Google Apps Script (una herramienta gratuita integrada dentro de Google Drive y Sheets), apoyándote incluso en inteligencia artificial como Gemini para estructurar el código más rápido.
+
+El funcionamiento se divide en tres piezas, que se explicarán como si fuera un restaurante:
+
+- **El menú visual (la pantalla que ve el cliente):** es el formulario limpio en tu sitio web (adaptado tanto para computadora como para celular) donde la persona escribe su nombre, teléfono, fecha y alguna observación, y además puede ver tarjetas con los espacios que ya están apartados.
+- **La libreta de apuntes (Google Sheets):** cada vez que alguien presiona "Agendar", el sistema guarda automáticamente una fila nueva en una hoja de cálculo (similar a un Excel) con todos los datos del cliente y el estado de la reserva.
+- **El mesero que coordina todo (Google Apps Script + Calendar):** es el puente invisible que revisa tu Google Calendar antes de confirmar. Si la fecha ya está ocupada, le avisa al cliente con una alerta para evitar reservas duplicadas; si está libre, crea el evento directo en tu calendario.
+
+## Referencias
+
+García, M. (2026, 9 de marzo). *App de Reservas en minutos en Calendar y Sheets con Gemini y Apps Script* [Video]. YouTube. [https://www.youtube.com/watch?v=zovt84_E8z8](https://www.youtube.com/watch?v=zovt84_E8z8)
+
+Google Workspace. (2026). *Introducción a Google Apps Script y automatización en Google Calendar*. Documentación oficial para desarrolladores de Google.

@@ -16,9 +16,16 @@
 
 # La negociación de contenido de Apache sirve archivos .html por su cuenta y se
 # salta las reglas de abajo. Apagada para que el ruteo sea predecible.
-Options -MultiViews
+Options -MultiViews -Indexes
+
+# /blog existe como blog.html y también como carpeta blog/ (los artículos).
+# Sin esto el servidor manda /blog a /blog/ y muestra la carpeta, no la página.
+DirectorySlash Off
 
 RewriteEngine On
+<IfModule !LiteSpeed>
+  RewriteOptions AllowNoSlash
+</IfModule>
 
 # --------------------------------------------------------------------------
 # 1. HTTPS + non-www, en un solo salto
@@ -56,9 +63,11 @@ RewriteRule ^ /%1 [L,R=301]
 
 # --------------------------------------------------------------------------
 # 4. /ruta/ -> /ruta  (quitar la barra final)
-#    Excluye directorios reales para no romper /assets/, /fonts/, etc.
+#    Excluye directorios reales para no romper /assets/, /fonts/, etc.,
+#    salvo que también exista la página con ese nombre (caso /blog).
 # --------------------------------------------------------------------------
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-d [OR]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/+$ /$1 [L,R=301]
 
 # --------------------------------------------------------------------------
@@ -67,7 +76,6 @@ RewriteRule ^(.+?)/+$ /$1 [L,R=301]
 #    /sistema-web.
 # --------------------------------------------------------------------------
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [L]
 

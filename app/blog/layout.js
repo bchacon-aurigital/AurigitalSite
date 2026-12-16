@@ -1,4 +1,5 @@
 import { buildMetadata } from '@/app/lib/seo';
+import { Movimiento } from './Animaciones';
 
 export const metadata = buildMetadata({
   title: 'Blog de Diseño y Desarrollo Web | Aurigital',
@@ -16,5 +17,5 @@ export const metadata = buildMetadata({
 });
 
 export default function BlogLayout({ children }) {
-  return children;
+  return <Movimiento>{children}</Movimiento>;
 }

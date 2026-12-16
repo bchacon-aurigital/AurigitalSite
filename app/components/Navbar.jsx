@@ -75,7 +75,7 @@ const Navbar = ({
     },
     { name: translations.navbar.links.projects, href: "/proyectos" },
     { name: translations.navbar.links.aboutUs, href: "/sobrenosotros" },
-    { name: translations.navbar.links.blog, href: "/blog", isComingSoon: true },
+    { name: translations.navbar.links.blog, href: "/blog" },
   ];
 
   const logoSrc = logoVariant === "dark" ? "/assets/LogoNavbarNegro.svg" : "/assets/LogoNavbar.svg";

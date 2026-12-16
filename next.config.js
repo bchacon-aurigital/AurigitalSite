@@ -9,8 +9,15 @@ const BrotliPlugin = require('brotli-webpack-plugin');
 const nextConfig = {
   compress: true,
 
+  // Keystatic y la papelera usan archivos *.dev.js(x): solo existen con
+  // `npm run dev`. El export estático de producción no admite esas rutas.
+  pageExtensions: [
+    ...(process.env.NODE_ENV === 'production' ? [] : ['dev.js', 'dev.jsx']),
+    'js', 'jsx', 'ts', 'tsx',
+  ],
+
   output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
-   // URLs canónicas sin barra final (coincide con el output `<ruta>.html` y con
+  // URLs canónicas sin barra final (coincide con el output `<ruta>.html` y con
   // los canonical de app/lib/seo.js). No cambiar sin ajustar el .htaccess.
   trailingSlash: false,
   images: {

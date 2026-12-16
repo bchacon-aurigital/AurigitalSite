@@ -1,6 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 import config from "../../keystatic.schema";
 import BlogFilters from "./BlogFilters";
+import { Aparecer, PalabraQueSube } from "./Animaciones";
 import NavbarServicios from "../components/ServiciosPages/NavbarServicios";
 import Footer from "../components/Footer";
 
@@ -30,14 +31,19 @@ export default async function BlogPage() {
       <NavbarServicios dark />
 
       {/* TÍTULO GIGANTE */}
-      <section className="mx-auto max-w-[110rem] px-5 pb-10 pt-16 md:pb-16 md:pt-24">
-        <h1 className="font-qurova text-[15vw] font-bold uppercase leading-[0.9] tracking-tight md:text-[10.5vw]">
-          Aurigital <span className="text-[#B2FF00]">Blog</span>
+      <section className="px-5 pb-10 pt-16 md:pb-16 md:pt-24">
+        <h1 className="whitespace-nowrap font-mansfield text-[calc((100vw-2.5rem)/8.2)] font-bold uppercase leading-[0.9] tracking-tight">
+          <PalabraQueSube>Aurigital</PalabraQueSube>{" "}
+          <PalabraQueSube delay={0.15} className="text-[#B2FF00]">
+            Blog
+          </PalabraQueSube>
         </h1>
-        <p className="mt-6 max-w-2xl font-mansfield text-base text-gray-400 md:text-lg">
-          Ideas, tendencias y conocimientos sobre diseño, desarrollo web y
-          tecnología.
-        </p>
+        <Aparecer alCargar delay={0.35}>
+          <p className="mt-6 max-w-2xl font-mansfield text-base text-gray-400 md:text-lg">
+            Ideas, tendencias y conocimientos sobre diseño, desarrollo web y
+            tecnología.
+          </p>
+        </Aparecer>
       </section>
 
       <BlogFilters posts={publicados} />
